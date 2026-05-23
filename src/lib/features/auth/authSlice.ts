@@ -25,6 +25,7 @@ const authSlice = createSlice({
             state.data = null;
         },
         setToken(state, action: PayloadAction<string>) {
+            console.log("Setting token in state and localStorage:", action.payload);
             localStorage.setItem(TOKEN_KEY, action.payload);
             state.data = action.payload;
         }

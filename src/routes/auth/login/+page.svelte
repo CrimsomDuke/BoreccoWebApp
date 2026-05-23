@@ -1,10 +1,11 @@
 
 <script lang="ts">
     import { useDispatch, useSelector } from "svedux";
-    import { loginThunk } from "$lib/features/auth/authSlice";
+    import { loginThunk, setToken } from "$lib/features/auth/authSlice";
     import type { AppDispatch, RootState } from "$lib/stores";
   import type { LoginDTO } from "$lib/dtos/auth_dtos";
   import { Button } from '@svar-ui/svelte-core';
+  import { goto } from "$app/navigation";
 
     const dispatch = useDispatch<AppDispatch>();
     const loading = useSelector((state: RootState) => state.auth.loading);
@@ -18,8 +19,12 @@
 
     async function submit() {
         console.log("Submitting login form with data:", form_data);
-        await dispatch(loginThunk(form_data));
-        console.log("Login thunk dispatched. Current token:", token);
+        const result = await dispatch(loginThunk(form_data));
+        if (result.meta.requestStatus === 'fulfilled' && token.current){
+            console.log("Login successful, token received:", token.current);
+            dispatch(setToken(token.current));
+            await goto('/');
+        }
     }
 
 
@@ -69,7 +74,7 @@
                 <Button type={"primary"} onclick={submit} disabled={loading.current}>
                     {#if loading.current}Signing in…{:else}Sign in{/if}
                 </Button>
-				<a class="link" href="/auth/register">Create account</a>
+				<Button css="link" onclick={() => goto('/auth/register')}>Create account</Button>
 			</div>
 		</div>
 	</section>

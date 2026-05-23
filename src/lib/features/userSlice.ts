@@ -8,7 +8,7 @@ const userInitialState = createInitialState<UserDTO>();
 
 export const getMeThunk = createAsyncThunk('Auth/Me', async () => {
     const response = await apiRequest('/Auth/Me', 'GET');
-    return response.data;
+    return response as UserDTO;
 });
 
 const userSlice = createSlice({
