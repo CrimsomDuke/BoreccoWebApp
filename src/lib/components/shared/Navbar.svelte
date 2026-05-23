@@ -1,41 +1,64 @@
 <script lang="ts">
-
     const menuItems = [
-        { id: "home", label: "Home", href: "/" },
-        { id: "about", label: "About", href: "/about" },
-        { id: "contact", label: "Contact", href: "/contact" }
-    ]
+        { id: 'home', label: 'Home', href: '/' },
+        { id: 'about', label: 'About', href: '/about' },
+        { id: 'contact', label: 'Contact', href: '/contact' }
+    ];
 </script>
 
-<nav>
-    <div class="logo">
+<header class="navbar-wrapper" role="navigation" aria-label="Main navigation">
+    <div class="brand">
         <h1>Borecco</h1>
     </div>
 
-    {#each menuItems as item}
-        <a href={item.href} class="nav-link">{item.label}</a>
-    {/each}
-</nav>
+    <nav class="nav-links">
+        {#each menuItems as item}
+            <a class="nav-link" href={item.href}>{item.label}</a>
+        {/each}
+    </nav>
+</header>
 
 <style>
-    nav {
+    .navbar-wrapper {
         display: flex;
         align-items: center;
-        padding: 16px 24px;
-        background-color: #2a2a2f;
+        justify-content: space-between;
+        padding: 0 1.25rem;
+        height: 54px;
+        background: #0f0f12;
+        box-shadow: 0 1px 0 rgba(255,255,255,0.02);
     }
 
-    .logo h1 {
-        font-size: 1.5rem;
+    .brand h1 {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #f8f8fb;
+        letter-spacing: 0.4px;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 1.25rem;
+        align-items: center;
     }
 
     .nav-link {
-        margin-left: 16px;
-        color: #ffffff;
+        color: #d6d6db;
         text-decoration: none;
+        padding: 0.35rem 0.5rem;
+        border-radius: 6px;
+        font-weight: 500;
+        transition: background 0.12s, color 0.12s;
     }
 
     .nav-link:hover {
-        text-decoration: underline;
+        background: rgba(255,255,255,0.03);
+        color: #fff;
+    }
+
+    @media (max-width: 640px) {
+        .nav-links { gap: 0.75rem; }
+        .brand h1 { font-size: 1rem; }
     }
 </style>

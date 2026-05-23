@@ -25,6 +25,8 @@
 		"@svar-ui/svelte-comments": "^2.5.3",
 		"@svar-ui/svelte-core": "^2.5.3",
 		"@svar-ui/svelte-menu": "^2.5.3",
-		"@svar-ui/svelte-toolbar": "^2.5.3"
+		"@svar-ui/svelte-toolbar": "^2.5.3",
+		"svedux": "^0.0.3",
+		"svelte-redux": "^1.1.1"
 	}
 }

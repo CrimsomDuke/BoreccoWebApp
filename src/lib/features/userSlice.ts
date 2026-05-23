@@ -1,0 +1,38 @@
+
+
+import { createSlice, createAsyncThunk, type PayloadAction } from '@reduxjs/toolkit';
+import { apiRequest, createInitialState } from '../api/client';
+import type { UserDTO } from '$lib/dtos/user_dtos';
+
+const userInitialState = createInitialState<UserDTO>();
+
+export const getMeThunk = createAsyncThunk('Auth/Me', async () => {
+    const response = await apiRequest('/Auth/Me', 'GET');
+    return response.data;
+});
+
+const userSlice = createSlice({
+    name: 'user',
+    initialState: userInitialState,
+    reducers: {
+        clearUserState: () => userInitialState,
+    },
+    extraReducers: (builder) => { 
+        builder.addCase(getMeThunk.pending, (state) => {
+            state.loading = true;
+            state.error = null;
+        });
+        builder.addCase(getMeThunk.fulfilled, (state, action) => {
+            state.loading = false;
+            state.data = action.payload;
+        });
+        builder.addCase(getMeThunk.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.error.message || "Failed to fetch user data";
+        });
+    }
+})
+
+
+export const { clearUserState } = userSlice.actions;
+export default userSlice.reducer;
