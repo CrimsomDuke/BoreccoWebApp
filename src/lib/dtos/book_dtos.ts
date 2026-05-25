@@ -21,3 +21,5 @@ interface CategoryDTO{
     id: string;
     name: string;
 }
+
+export type { BookDTO, AuthorDTO, CategoryDTO };

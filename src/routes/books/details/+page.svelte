@@ -1,0 +1,3 @@
+<p>
+    Book details
+</p>

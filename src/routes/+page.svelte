@@ -6,34 +6,49 @@
   import { useSelector, useDispatch } from "svedux";
   import type { AppDispatch, RootState } from "$lib/stores";
   import { getMeThunk } from "$lib/features/userSlice";
+  import { fetchRandomBooksThunk } from "$lib/features/bookSlice";
+    import { useSelect } from "$lib/stores/hooks.svelte";
+    import BookListItem from "$lib/components/books/BookListItem.svelte";
 
 
-  const dispatch = useDispatch<AppDispatch>();
+    const DEFAULT_N_BOOKS = 10;
 
-  
-        const loading = useSelector((state: RootState) => state.user.loading);
-        const error = useSelector((state: RootState) => state.user.error);
-        const user = useSelector((state: RootState) => state.user.data);
+    const dispatch = useDispatch<AppDispatch>();
 
-    let userData : UserDTO = {
-      id: "",
-      username: '',
-      email: '',
-      isAdmin: false,
-      score: 0,
-      achievements: []
-    }
+    const user = useSelect((state) => state.user);
+    const books = useSelect((state) => state.books);
+
+
 
     onMount(async () => {
         requireAuth();
-        if (!user.current && !loading.current) {
+        if (!user().data?.username && !user().loading) {
             await dispatch(getMeThunk());
+        }
+
+        console.log("User state:", user);
+
+        if (!books().data && !books().loading) {
+            console.log("Fetching random books...");    
+            await dispatch(fetchRandomBooksThunk(DEFAULT_N_BOOKS));
         }
     })
 
 
 </script>
 
+<div>
+    <h1>Welcome {user().data?.username}, to Borecco</h1>
+    <p>
+        In BoreccoApp, you can search, review and ask for book recommendations, all thanks to our 
+        friend Borecco, the Book-Loving AI who can help you find your next great read!
+    </p>
 
-<h1>Welcome to SvelteKit {user.current?.username} </h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+    <div class="container m-3 d-flex align-items-center justify-content-center flex-column">
+        <div class="container d-flex flex-wrap justify-content-center w-100">
+            {#each books().data as book}
+                <BookListItem {book} />
+            {/each}
+        </div>
+    </div>
+</div>

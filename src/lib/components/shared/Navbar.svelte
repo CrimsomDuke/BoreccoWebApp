@@ -1,8 +1,7 @@
 <script lang="ts">
     const menuItems = [
         { id: 'home', label: 'Home', href: '/' },
-        { id: 'about', label: 'About', href: '/about' },
-        { id: 'contact', label: 'Contact', href: '/contact' }
+        { id: 'books', label: 'Books', href: '/books' }
     ];
 </script>
 
@@ -27,6 +26,7 @@
         height: 54px;
         background: #0f0f12;
         box-shadow: 0 1px 0 rgba(255,255,255,0.02);
+        min-height: 60px;
     }
 
     .brand h1 {
