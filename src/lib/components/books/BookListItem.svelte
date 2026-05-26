@@ -5,16 +5,13 @@
     import type { BookDTO } from '$lib/dtos/book_dtos';
     import { COLORS } from '../pressets';
 
-    // 2. Define your Props interface
     interface Props {
         book: BookDTO;
     }
 
-    // 3. Destructure your prop using the Svelte 5 $props rune
     const { book }: Props = $props();
 
-    // 4. Deriving values from props in Svelte 5 should use the $derived rune 
-    // This makes sure these variables recalculate instantly if the book prop changes!
+    // Derived son mis values que dependen de otras variables reactivas
     const authors = $derived(book.authors?.map(a => a.name).join(', ') || 'Unknown');
     const categories = $derived(book.categories?.map(c => c.name).join(', ') || 'Uncategorized');
     const publishedYear = $derived(book.publishedDate ? new Date(book.publishedDate).getFullYear() : 'N/A');

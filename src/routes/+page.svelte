@@ -9,6 +9,7 @@
   import { fetchRandomBooksThunk } from "$lib/features/bookSlice";
     import { useSelect } from "$lib/stores/hooks.svelte";
     import BookListItem from "$lib/components/books/BookListItem.svelte";
+    import { goto } from "$app/navigation";
 
 
     const DEFAULT_N_BOOKS = 10;
@@ -34,10 +35,18 @@
         }
     })
 
+    $effect(() => {
+        if(user().error && user().error!.includes("401")){
+            console.log("Unauthorized access detected. Redirecting to login...");
+            goto('/auth/login');
+        }
+    });
+
 
 </script>
 
 <div>
+    <p>{user().error}</p>
     <h1>Welcome {user().data?.username}, to Borecco</h1>
     <p>
         In BoreccoApp, you can search, review and ask for book recommendations, all thanks to our 

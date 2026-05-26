@@ -3,6 +3,7 @@
 import { createSlice, createAsyncThunk, type PayloadAction } from '@reduxjs/toolkit';
 import { apiRequest, createInitialState } from '../api/client';
 import type { UserDTO } from '$lib/dtos/user_dtos';
+import { goto } from '$app/navigation';
 
 const userInitialState = createInitialState<UserDTO>();
 
@@ -20,6 +21,7 @@ const userSlice = createSlice({
     extraReducers: (builder) => { 
         builder.addCase(getMeThunk.pending, (state) => {
             state.loading = true;
+            console.log('Fetching user data...');
             state.error = null;
         });
         builder.addCase(getMeThunk.fulfilled, (state, action) => {
