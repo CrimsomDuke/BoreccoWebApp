@@ -3,7 +3,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 import authReducer from '../features/auth/authSlice';
 import userReducer from '../features/userSlice';
-import bookReducer from '../features/bookSlice';
+import bookReducer from '../features/books/bookSlice';
 import rankingReducer from '../features/ranking/rankingSlice';
 import seasonReducer from '../features/ranking/seasonSlice';
 

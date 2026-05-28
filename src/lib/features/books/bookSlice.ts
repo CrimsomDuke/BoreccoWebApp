@@ -1,10 +1,10 @@
 
 
 import { createSlice, createAsyncThunk, type PayloadAction } from '@reduxjs/toolkit';
-import { apiRequest, createInitialState } from '../api/client';
+import { apiRequest, createInitialState } from '../../api/client';
 import type { BookDTO } from '$lib/dtos/book_dtos';
 
-const booksInitialState = createInitialState<BookDTO[]>();
+const booksInitialState = createInitialState<PagedBasedResultDTO<BookDTO>>();
 
 export const fetchRandomBooksThunk = createAsyncThunk('Books/GetRandomBooks', async (n : number) => {
 	const response = await apiRequest(`/Book/GetRandomBooks/${n}`, 'GET');
@@ -15,8 +15,7 @@ export const fetchRandomBooksThunk = createAsyncThunk('Books/GetRandomBooks', as
 export const fetchBooksBySearchThunk = createAsyncThunk('Books/SearchBooks', 
 	async ({ search, pageNumber, pageSize }: { search: string; pageNumber: number; pageSize: number }) => {
 		const response = await apiRequest('/Book/Search', 'POST', { search, pageNumber, pageSize });
-		console.log('Fetched books by search:', response);
-		return response as BookDTO[];
+		return response as PagedBasedResultDTO<BookDTO>;
 });
 
 const bookSlice = createSlice({
@@ -34,7 +33,15 @@ const bookSlice = createSlice({
 		});
 		builder.addCase(fetchRandomBooksThunk.fulfilled, (state, action) => {
 			state.loading = false;
-			state.data = action.payload;
+			state.data = {
+				items: action.payload,
+				pageNumber: 1,
+				searchTerm: '',
+				pageSize: action.payload.length,
+				totalCount: action.payload.length,
+				errorMessage: undefined,
+				isSuccess: true
+			}
 		});
 		builder.addCase(fetchRandomBooksThunk.rejected, (state, action) => {
 			state.loading = false;
