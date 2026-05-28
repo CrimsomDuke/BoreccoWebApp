@@ -17,7 +17,7 @@
     let searchData = $state({
         search: "",
         pageSize: DEFAULT_PAGE_SIZE,
-        pageNumber: 1
+        pageNumber: 0
     })
 
     onMount(async () => {
@@ -27,7 +27,7 @@
     });
 
     function handleSearch(){
-        searchData.pageNumber = 1; // Reset to first page on new search
+        searchData.pageNumber = 0; // Reset to first page on new search
         dispatch(fetchBooksBySearchThunk(searchData));
     }
 

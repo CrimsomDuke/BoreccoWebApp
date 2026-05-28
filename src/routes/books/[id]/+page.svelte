@@ -6,10 +6,12 @@
     import { store } from "$lib/stores";
     import { useSelect } from "$lib/stores/hooks.svelte";
     import { fetchBookByIdThunk } from "$lib/features/books/bookSlice";
+    import { fetchReviewsByBookThunk } from "$lib/features/books/reviewSlice";
     import { goto } from "$app/navigation";
     import BookReviewsSection from "$lib/components/books/BookReviewsSection.svelte";
 
     const book = useSelect((state) => state.books.data?.selectedBook);
+    const reviews = useSelect((state) => state.reviews.data)
 
     onMount(async () => {
         const id = page.params.id;
@@ -18,6 +20,9 @@
             return;
         }
         await store.dispatch(fetchBookByIdThunk(id));
+
+        //la pageNumber empieza en 0
+        await store.dispatch(fetchReviewsByBookThunk({ bookId: id, searchQuery: { pageNumber: 0, pageSize: 40 } }));
     });
 
     // Helper functions for formatting
@@ -70,7 +75,7 @@
         </div>
 
         <div class="card border-dashed text-center text-muted p-4">
-            <BookReviewsSection bookId={`{book()?.id}`} currentUserId={''} reviews={[]} />
+            <BookReviewsSection bookId={book()?.id} currentUserId={''} reviews={reviews()?.pagedResult?.items} />
         </div>
     </div>
 {:else}

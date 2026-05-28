@@ -6,6 +6,7 @@ import userReducer from '../features/userSlice';
 import bookReducer from '../features/books/bookSlice';
 import rankingReducer from '../features/ranking/rankingSlice';
 import seasonReducer from '../features/ranking/seasonSlice';
+import reviewsReducer from '../features/books/reviewSlice';
 
 export const store = configureStore({
     reducer: {
@@ -13,7 +14,8 @@ export const store = configureStore({
         user: userReducer,
         books: bookReducer,
         ranking: rankingReducer,
-        season: seasonReducer
+        season: seasonReducer,
+        reviews: reviewsReducer
     },
 });
 

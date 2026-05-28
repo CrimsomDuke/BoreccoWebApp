@@ -13,6 +13,7 @@ const reviewsInitialState = createInitialState<ReviewsState>();
 
 // Thunks
 export const createReviewThunk = createAsyncThunk('Reviews/Create', async (payload: ReviewCreateDTO) => {
+    console.log("Creating review with payload:", payload);
 	const response = await apiRequest('/Review/Create', 'POST', payload);
 	return response as ReviewDTO;
 });
@@ -29,6 +30,7 @@ export const deleteReviewThunk = createAsyncThunk('Reviews/Delete', async (id: s
 
 export const fetchReviewsByBookThunk = createAsyncThunk('Reviews/GetByBook', async ({ bookId, searchQuery }: { bookId: string; searchQuery: any }) => {
 	const response = await apiRequest(`/Review/GetReviewsByBook/${bookId}`, 'POST', searchQuery);
+    console.log("Fetched reviews for book:", response);
 	return response as PagedBasedResultDTO<ReviewDTO>;
 });
 

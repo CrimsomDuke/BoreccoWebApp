@@ -2,8 +2,10 @@
 
 <script lang="ts">
 
-    import type { ReviewDTO } from '$lib/dtos/review_dtos'
+    import type { ReviewCreateDTO, ReviewDTO } from '$lib/dtos/review_dtos'
         import { createEventDispatcher } from 'svelte';
+        import { goto } from '$app/navigation';
+        import { useSelect } from '$lib/stores/hooks.svelte';
 
         const MAX_PAGE_SIZE = 40; // from num_constants, but avoid circular import
 
@@ -14,10 +16,12 @@
 
         let { bookId, currentUserId, reviews } = $props();
 
+        const reviewState = useSelect((state) => state.reviews);
+
         const dispatch = createEventDispatcher();
     
         import { useDispatch } from 'svedux';
-        import { createReviewThunk, fetchReviewsByBookThunk } from '$lib/features/books/reviewSlice';
+        import { createReviewThunk, deleteReviewThunk, fetchReviewsByBookThunk } from '$lib/features/books/reviewSlice';
         import type { AppDispatch } from '$lib/stores';
 
         const storeDispatch = useDispatch<AppDispatch>();
@@ -32,10 +36,6 @@
         async function submitReview(ev?: Event) {
             ev?.preventDefault();
             reviewPageData.formError = null;
-            if (!currentUserId) {
-                reviewPageData.formError = 'You must be logged in to post a review.';
-                return;
-            }
             if (!reviewPageData.commentText || reviewPageData.commentText.trim().length < 3) {
                 reviewPageData.formError = 'Please enter a longer comment.';
                 return;
@@ -46,17 +46,19 @@
                     comment: reviewPageData.commentText.trim(),
                     rating: reviewPageData.rating,
                     bookId: bookId,
-                    userId: currentUserId
-                };
+                } as ReviewCreateDTO;
                 await storeDispatch(createReviewThunk(payload));
-                // refresh reviews for this book (first page)
-                await storeDispatch(fetchReviewsByBookThunk({ bookId, searchQuery: { pageNumber: 1, pageSize: MAX_PAGE_SIZE } }));
+                goto(`/books/${bookId}`); // redirect to refresh the page and show the new review
                 // clear form
                 reviewPageData.commentText = '';
                 reviewPageData.rating = 0;
             } catch (err: any) {
                 reviewPageData.formError = err?.message || 'Failed to submit review';
             } finally {
+
+                if(reviewState().error){
+                    reviewPageData.formError = reviewState().error;
+                }
                 reviewPageData.submitting = false;
             }
         }
@@ -72,8 +74,8 @@
                 return '★'.repeat(v) + '☆'.repeat(5 - v);
         }
 
-        function handleDelete(id: string) {
-                dispatch('delete', { id });
+        async function handleDelete(id: string) {
+            await storeDispatch(deleteReviewThunk(id));
         }
 
 </script>
@@ -83,7 +85,7 @@
 
     <form class="mb-3" onsubmit={submitReview}>
         {#if reviewPageData.formError}
-            <div class="alert alert-danger py-2">{reviewPageData.formError}</div>
+            <div class="alert alert-danger py-2">{ reviewState().error || reviewPageData.formError }</div>
         {/if}
         <div class="row g-2 align-items-center">
             <div class="col-auto">
@@ -117,7 +119,11 @@
                         </div>
                         <div class="text-end">
                             <div class="text-warning small">{stars(r.rating)}</div>
-                            <button type="button" class="btn btn-sm btn-outline-danger mt-2" onclick={() => handleDelete(r.id)}>Delete</button>
+                            <button type="button"
+                                 disabled // la reimplementaré cuando sea necesario
+                                class="btn btn-sm btn-outline-danger mt-2 d-none" onclick={() => handleDelete(r.id)}>
+                                Delete
+                            </button>
                         </div>
                     </div>
                     <p class="mt-2 mb-0 text-break">{r.comment}</p>

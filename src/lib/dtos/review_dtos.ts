@@ -15,5 +15,4 @@ export interface ReviewCreateDTO {
     comment: string;
     rating: number;
     bookId: string;
-    userId: string;
 }
