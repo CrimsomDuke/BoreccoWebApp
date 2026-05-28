@@ -55,7 +55,7 @@
 
     <div class="container m-3 d-flex align-items-center justify-content-center flex-column">
         <div class="container d-flex flex-wrap justify-content-center w-100">
-            {#each books().data?.items as book}
+            {#each books().data?.pagedResult?.items as book}
                 <BookListItem {book} />
             {/each}
         </div>

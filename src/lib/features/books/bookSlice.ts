@@ -4,11 +4,20 @@ import { createSlice, createAsyncThunk, type PayloadAction } from '@reduxjs/tool
 import { apiRequest, createInitialState } from '../../api/client';
 import type { BookDTO } from '$lib/dtos/book_dtos';
 
-const booksInitialState = createInitialState<PagedBasedResultDTO<BookDTO>>();
+export interface BooksState {
+	pagedResult: PagedBasedResultDTO<BookDTO> | null;
+	selectedBook: BookDTO | null;
+}
+
+const booksInitialState = createInitialState<BooksState>();
+
+export const fetchBookByIdThunk = createAsyncThunk('Books/GetById', async (id: string) => {
+	const response = await apiRequest(`/Book/${id}`, 'GET');
+	return response as BookDTO;
+});
 
 export const fetchRandomBooksThunk = createAsyncThunk('Books/GetRandomBooks', async (n : number) => {
 	const response = await apiRequest(`/Book/GetRandomBooks/${n}`, 'GET');
-	console.log('Fetched random books:', response);
 	return response as BookDTO[];
 });
 
@@ -25,6 +34,22 @@ const bookSlice = createSlice({
 		clearBooksState: () => booksInitialState,
 	},
 	extraReducers: (builder) => {
+		// Fetch book by ID
+		builder.addCase(fetchBookByIdThunk.pending, (state) => {
+			state.loading = true;
+			state.error = null;
+		});
+		builder.addCase(fetchBookByIdThunk.fulfilled, (state, action) => {
+			state.loading = false;
+			state.data = {
+				pagedResult: null,
+				selectedBook: action.payload
+			}
+		});
+		builder.addCase(fetchBookByIdThunk.rejected, (state, action) => {
+			state.loading = false;
+			state.error = action.error.message || "Failed to fetch book by ID";
+		});
 
 		// Fetch random books
 		builder.addCase(fetchRandomBooksThunk.pending, (state) => {
@@ -34,13 +59,16 @@ const bookSlice = createSlice({
 		builder.addCase(fetchRandomBooksThunk.fulfilled, (state, action) => {
 			state.loading = false;
 			state.data = {
-				items: action.payload,
-				pageNumber: 1,
-				searchTerm: '',
-				pageSize: action.payload.length,
-				totalCount: action.payload.length,
-				errorMessage: undefined,
-				isSuccess: true
+				pagedResult: {
+					items: action.payload,
+					pageNumber: 1,
+					searchTerm: '',
+					pageSize: action.payload.length,
+					totalCount: action.payload.length,
+					errorMessage: undefined,
+					isSuccess: true
+				},
+				selectedBook: null
 			}
 		});
 		builder.addCase(fetchRandomBooksThunk.rejected, (state, action) => {
@@ -55,7 +83,10 @@ const bookSlice = createSlice({
 		});
 		builder.addCase(fetchBooksBySearchThunk.fulfilled, (state, action) => {
 			state.loading = false;
-			state.data = action.payload;
+			state.data = {
+				pagedResult: action.payload,
+				selectedBook: null
+			}
 		});
 		builder.addCase(fetchBooksBySearchThunk.rejected, (state, action) => {
 			state.loading = false;

@@ -46,7 +46,7 @@
             <button class="btn btn-primary" onclick={() => handleSearch()}>Search</button>
         </div>
 
-        <p>{books().data?.errorMessage }</p>
+        <p>{books().data?.pagedResult?.errorMessage }</p>
         <p>{books().loading }</p>
         <p>{books().error }</p>
 
@@ -54,18 +54,18 @@
             <p>Loading...</p>
         {:else if books().error}
             <p>{books().error}</p>
-        {:else if books().data?.items.length === 0}
+        {:else if books().data?.pagedResult?.items.length === 0}
             <p>No books found. Try a different search?</p>
         {:else}
             <div class="container d-flex flex-wrap justify-content-center w-100">
-                {#each books().data?.items as book}
+                {#each books().data?.pagedResult?.items as book}
                     <BookListItem {book} />
                 {/each}
             </div>
             
             <Pager 
                 currentPage={searchData.pageNumber}
-                totalCount={books().data?.totalCount || 0}
+                totalCount={books().data?.pagedResult?.totalCount || 0}
                 pageSize={searchData.pageSize}
                 onPageChange={(page) => {
                     handlePageChange(page);
