@@ -9,7 +9,6 @@
 
         interface Props{
             bookId: string;
-            currentUserId: string;
             reviews: ReviewDTO[];
         }
 
@@ -23,27 +22,29 @@
 
         const storeDispatch = useDispatch<AppDispatch>();
 
-        let rating: number = 5;
-        let commentText: string = '';
-        let submitting = false;
-        let formError: string | null = null;
+        let  reviewPageData = $state({
+            rating: 1,
+            commentText: '',
+            submitting: false,
+            formError: null as string | null
+        })
 
         async function submitReview(ev?: Event) {
             ev?.preventDefault();
-            formError = null;
+            reviewPageData.formError = null;
             if (!currentUserId) {
-                formError = 'You must be logged in to post a review.';
+                reviewPageData.formError = 'You must be logged in to post a review.';
                 return;
             }
-            if (!commentText || commentText.trim().length < 3) {
-                formError = 'Please enter a longer comment.';
+            if (!reviewPageData.commentText || reviewPageData.commentText.trim().length < 3) {
+                reviewPageData.formError = 'Please enter a longer comment.';
                 return;
             }
-            submitting = true;
+            reviewPageData. submitting = true;
             try {
                 const payload = {
-                    comment: commentText.trim(),
-                    rating: rating,
+                    comment: reviewPageData.commentText.trim(),
+                    rating: reviewPageData.rating,
                     bookId: bookId,
                     userId: currentUserId
                 };
@@ -51,12 +52,12 @@
                 // refresh reviews for this book (first page)
                 await storeDispatch(fetchReviewsByBookThunk({ bookId, searchQuery: { pageNumber: 1, pageSize: MAX_PAGE_SIZE } }));
                 // clear form
-                commentText = '';
-                rating = 0;
+                reviewPageData.commentText = '';
+                reviewPageData.rating = 0;
             } catch (err: any) {
-                formError = err?.message || 'Failed to submit review';
+                reviewPageData.formError = err?.message || 'Failed to submit review';
             } finally {
-                submitting = false;
+                reviewPageData.submitting = false;
             }
         }
 
@@ -81,13 +82,13 @@
     <h3 class="mb-3">Reviews ({reviews?.length || 0})</h3>
 
     <form class="mb-3" onsubmit={submitReview}>
-        {#if formError}
-            <div class="alert alert-danger py-2">{formError}</div>
+        {#if reviewPageData.formError}
+            <div class="alert alert-danger py-2">{reviewPageData.formError}</div>
         {/if}
         <div class="row g-2 align-items-center">
             <div class="col-auto">
                 <label class="form-label small">Rating</label>
-                <select class="form-select" bind:value={rating} style="width:100px">
+                <select class="form-select" bind:value={reviewPageData.rating} style="width:100px">
                     <option value={5}>5</option>
                     <option value={4}>4</option>
                     <option value={3}>3</option>
@@ -97,10 +98,10 @@
             </div>
             <div class="col">
                 <label class="form-label small">Comment</label>
-                <input class="form-control" type="text" bind:value={commentText} placeholder="Write a short review" />
+                <input class="form-control" type="text" bind:value={reviewPageData.commentText} placeholder="Write a short review" />
             </div>
             <div class="col-auto">
-                <button class="btn btn-primary" type="submit" disabled={submitting}>{submitting ? 'Posting…' : 'Post'}</button>
+                <button class="btn btn-primary" type="submit" disabled={reviewPageData.submitting}>{reviewPageData.submitting ? 'Posting…' : 'Post'}</button>
             </div>
         </div>
     </form>
