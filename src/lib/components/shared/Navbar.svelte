@@ -2,7 +2,8 @@
     const menuItems = [
         { id: 'home', label: 'Home', href: '/' },
         { id: 'books', label: 'Books', href: '/books' },
-        { id: 'ranking', label: 'Ranking', href: '/ranking' }
+        { id: 'ranking', label: 'Ranking', href: '/ranking' },
+        { id: 'profile', label: 'Profile', href: '/user/me' }
     ];
 </script>
 
