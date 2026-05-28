@@ -7,8 +7,8 @@
 	import { store } from '../lib/stores';
 
     // global styles
-    import '$lib/styles/global.css';
-	 import 'bootstrap/dist/css/bootstrap.min.css';
+	import 'bootstrap/dist/css/bootstrap.min.css';
+	import '$lib/styles/global.css';
 
 	let { children } = $props();
 </script>

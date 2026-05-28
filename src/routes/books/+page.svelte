@@ -33,6 +33,8 @@
 
     function handlePageChange(page: number){
         searchData.pageNumber = page;
+        searchData.pageSize = DEFAULT_PAGE_SIZE;
+        searchData.search = searchData.search.trim(); // Ensure search term is clean
         dispatch(fetchBooksBySearchThunk(searchData));
     }
 

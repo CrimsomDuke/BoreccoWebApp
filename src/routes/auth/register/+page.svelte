@@ -35,7 +35,7 @@
 </svelte:head>
 
 <main class="auth-page">
-    <section class="card">
+    <section class="custom-card">
         <h2>Create an account</h2>
         <p class="subtitle">Join Borecco — minimal and fast</p>
 

@@ -18,6 +18,7 @@
 </script>
 
 <style>
+
   .profile-avatar {
 	width: 90px;
 	height: 90px;
@@ -35,7 +36,7 @@
 
 <div class="container min-vh-100 d-flex flex-column justify-content-center align-items-center py-4">
 	{#if userState().loading}
-		<div class="card shadow-sm p-4 w-100" style="max-width: 420px;">
+		<div class="custom-card shadow-sm p-4 w-100" style="max-width: 420px;">
 			<p class="text-center mb-0">Loading profile...</p>
 		</div>
 	{:else if userState().error}

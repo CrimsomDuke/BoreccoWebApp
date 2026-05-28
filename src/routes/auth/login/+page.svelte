@@ -34,7 +34,7 @@
 </svelte:head>
 
 <main class="auth-page">
-	<section class="card">
+	<section class="custom-bg custom-card">
 		<h2>Welcome back</h2>
 		<p class="subtitle">Sign in to access your account</p>
 
