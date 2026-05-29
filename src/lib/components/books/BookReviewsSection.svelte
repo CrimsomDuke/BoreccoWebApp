@@ -14,7 +14,7 @@
             reviews: ReviewDTO[];
         }
 
-        let { bookId, currentUserId, reviews } = $props();
+        let { bookId, reviews } = $props();
 
         const reviewState = useSelect((state) => state.reviews);
 
@@ -48,7 +48,11 @@
                     bookId: bookId,
                 } as ReviewCreateDTO;
                 await storeDispatch(createReviewThunk(payload));
-                goto(`/books/${bookId}`); // redirect to refresh the page and show the new review
+
+                if(reviewState().data?.currentReview && !reviewState().error){
+                    window.location.reload() 
+                }
+
                 // clear form
                 reviewPageData.commentText = '';
                 reviewPageData.rating = 0;
@@ -114,7 +118,7 @@
                 <li class="list-group-item">
                     <div class="d-flex w-100 justify-content-between align-items-start">
                         <div>
-                                    <div class="fw-semibold">{r.user?.username ?? 'Anonymous'}</div>
+                                    <div class="fw-semibold">{r.user?.username ?? 'Anonymous'} (Score: {r.user?.score ?? 0})</div>
                                     <div class="text-muted small">{formatDate(r.createdAt)}</div>
                         </div>
                         <div class="text-end">

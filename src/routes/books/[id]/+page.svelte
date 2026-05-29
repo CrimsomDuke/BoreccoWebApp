@@ -75,7 +75,7 @@
         </div>
 
         <div class="card border-dashed text-center text-muted p-4">
-            <BookReviewsSection bookId={book()?.id} currentUserId={''} reviews={reviews()?.pagedResult?.items} />
+            <BookReviewsSection bookId={book()?.id} reviews={reviews()?.pagedResult?.items} />
         </div>
     </div>
 {:else}

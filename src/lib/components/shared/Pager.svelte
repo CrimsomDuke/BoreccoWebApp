@@ -25,7 +25,7 @@
 </script>
 
 <div class="d-flex justify-content-center align-items-center my-4">
-    <button class="btn btn-secondary mx-1" onclick={() => onPageChange(currentPage - 1)} disabled={currentPage === 1}>
+    <button class="btn btn-secondary mx-1" onclick={() => onPageChange(currentPage - 1)} disabled={currentPage === 0}>
         Previous
     </button>
     <span class="mx-2">Page {currentPage + 1 } of {totalPages} ({totalCount} items)</span>
@@ -41,7 +41,6 @@
             {/each}
         </div>
     {/if}
-    <p>{currentPage}</p>
     <button class="btn btn-secondary mx-1 {currentPage + 1 === totalPages ? 'disabled' : ''}" onclick={() => onPageChange(currentPage + 1)} disabled={currentPage === totalPages}>
         Next
     </button>
