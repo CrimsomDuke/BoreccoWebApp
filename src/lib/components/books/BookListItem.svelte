@@ -18,13 +18,13 @@
 
 <div class="book-item card mb-4 shadow-sm bg-black text-white m-2" style="max-width: 260px;" >
     <a href={`/books/${book.id}`} class="text-decoration-none text-white">
-        <img class="card-img-top img-fluid rounded-top" style="width: 100%; height: 22rem; object-fit: cover;" 
+        <img class="card-img-top img-fluid rounded-top" style="width: 100%; height: 18rem; object-fit: cover;" 
             src={book.thumbnailUrl} alt={book.title + ' cover'} />
         <div class="card-body p-3 d-flex flex-column align-items-start">
-            <h5 class="card-title mb-2 w-100">{book.title}</h5>
+            <h4 class="card-title d-flex text-center mb-2 w-100 align-self-center justify-content-center">{book.title}</h4>
             <h6>By: {authors}</h6>
             <div class="mb-2 text-secondary w-100" style="font-size: 0.95rem;">{categories}</div>
-            <p class="card-text mb-2 w-100" style="font-size: 1.02rem;">{book.description.substring(0, 100)}.....</p>
+            <p class="card-text mb-2 w-100" style="font-size: 1.02rem;">{book.description.substring(0, 40)}.....</p>
             <ul class="list-inline mb-0 w-100" style="font-size: 0.93rem; color: {COLORS.clearGrey};">
                 <li class="list-inline-item">Published: {publishedYear}</li>
             </ul>
