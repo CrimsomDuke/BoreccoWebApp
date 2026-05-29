@@ -30,6 +30,8 @@ const rankingSlice = createSlice({
         clearRankingState: () => rankingInitialState,
     },
     extraReducers: (builder) => {
+
+        //Current season
         builder.addCase(fetchCurrentSeasonRankingThunk.pending, (state) => {
             state.loading = true;
             state.error = null;
@@ -42,6 +44,23 @@ const rankingSlice = createSlice({
         builder.addCase(fetchCurrentSeasonRankingThunk.rejected, (state, action) => {
             state.loading = false;
             state.error = action.error.message || "Failed to fetch current season ranking";
+        });
+
+        //Previous season
+
+        builder.addCase(fetchPreviousSeasonRankingThunk.pending, (state) => {
+            state.loading = true;
+            state.error = null;
+        });
+
+        builder.addCase(fetchPreviousSeasonRankingThunk.fulfilled, (state, action) => {
+            state.loading = false;
+            state.data = action.payload;
+        });
+
+        builder.addCase(fetchPreviousSeasonRankingThunk.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.error.message || "Failed to fetch previous season ranking";
         });
     }
 })

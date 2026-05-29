@@ -39,7 +39,9 @@
 </script>
 
 <div>
-    <h1 class="leaderboard-title">{selectedSeason} Season Ranking</h1>
+    <h1 class="leaderboard-title">{selectedSeason} Season Rankingsss</h1>
+
+    <p>{ranking().data === null} asdasd</p>
 
     {#if seasons()?.loading}
         <div class="loading-message">Loading seasons...</div>
@@ -111,7 +113,9 @@
     {/if}
 
     <div class="container m-3 d-flex align-items-center justify-content-center flex-column">
-        <button class="btn btn-secondary mt-2" onclick={() => goto('/ranking')}>
+        <button class="btn btn-secondary mt-2" onclick={() => {
+            goto('/ranking')
+        }}>
             Back to Current Season
         </button>
     </div>

@@ -1,7 +1,7 @@
 
 
 import { createSlice, createAsyncThunk, type PayloadAction } from '@reduxjs/toolkit';
-import { apiRequest, createInitialState } from '../api/client';
+import { apiRequest, createInitialState, TOKEN_KEY } from '../api/client';
 import type { UserDTO } from '$lib/dtos/user_dtos';
 import { goto } from '$app/navigation';
 
@@ -17,6 +17,10 @@ const userSlice = createSlice({
     initialState: userInitialState,
     reducers: {
         clearUserState: () => userInitialState,
+        logout: () => {
+            localStorage.removeItem(TOKEN_KEY);
+            goto('/auth/login');
+        }
     },
     extraReducers: (builder) => { 
         builder.addCase(getMeThunk.pending, (state) => {
@@ -36,5 +40,5 @@ const userSlice = createSlice({
 })
 
 
-export const { clearUserState } = userSlice.actions;
+export const { clearUserState, logout } = userSlice.actions;
 export default userSlice.reducer;

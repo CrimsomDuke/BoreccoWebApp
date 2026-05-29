@@ -5,7 +5,7 @@
 	import { onMount } from "svelte";
 	import { store } from "$lib/stores";
 	import { useSelect } from "$lib/stores/hooks.svelte";
-	import { getMeThunk } from "$lib/features/userSlice";
+	import { getMeThunk, logout } from "$lib/features/userSlice";
 
 	// Select user state from store
 	const userState = useSelect((state) => state.user);
@@ -70,5 +70,9 @@
 			<p class="text-center mb-0">No profile data found.</p>
 		</div>
 	{/if}
+
+	<div class="w-100 mt-4" style="max-width: 420px;">
+		<button class="btn btn-outline-danger w-100" onclick={() => store.dispatch(logout())}>Logout</button>
+	</div>
 </div>
 

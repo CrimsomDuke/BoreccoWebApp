@@ -4,7 +4,7 @@
 	import { useDispatch } from "svedux";
 	import type { AppDispatch } from "$lib/stores";
 	import { useSelect } from "$lib/stores/hooks.svelte";
-	import { fetchCurrentSeasonRankingThunk } from "$lib/features/ranking/rankingSlice";
+	import { fetchCurrentSeasonRankingThunk, clearRankingState } from "$lib/features/ranking/rankingSlice";
 	import { requireAuth } from "$lib/guards/authGuard";
 	import { goto } from "$app/navigation";
 
@@ -16,6 +16,7 @@
 
 	onMount(async () => {
 		requireAuth();
+		dispatch(clearRankingState()); // Clear Ranking, me habia olvidado de esta mierda
 		if (!ranking()?.data && !ranking()?.loading) {
 			await dispatch(fetchCurrentSeasonRankingThunk(DEFAULT_TOP_N));
 		}

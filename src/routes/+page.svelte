@@ -6,13 +6,13 @@
   import { useSelector, useDispatch } from "svedux";
   import type { AppDispatch, RootState } from "$lib/stores";
   import { getMeThunk } from "$lib/features/userSlice";
-  import { fetchRandomBooksThunk } from "$lib/features/books/bookSlice";
+  import { clearBooksState, fetchRandomBooksThunk } from "$lib/features/books/bookSlice";
     import { useSelect } from "$lib/stores/hooks.svelte";
     import BookListItem from "$lib/components/books/BookListItem.svelte";
     import { goto } from "$app/navigation";
 
 
-    const DEFAULT_N_BOOKS = 10;
+    const DEFAULT_N_BOOKS = 5;
 
     const dispatch = useDispatch<AppDispatch>();
 
@@ -26,6 +26,7 @@
         if (!user().data?.username && !user().loading) {
             await dispatch(getMeThunk());
         }
+        dispatch(clearBooksState()); // Clear previous books
 
         console.log("User state:", user);
 
@@ -51,6 +52,11 @@
     <p>
         In BoreccoApp, you can search, review and ask for book recommendations, all thanks to our 
         friend Borecco, the Book-Loving AI who can help you find your next great read!
+    </p>
+
+    <p>
+        You have {user().data?.score} points of this Season score, review books and ask fir recommendations (coming soon...)
+        to increase your score and climb the ranking!
     </p>
 
     <div class="container m-3 d-flex align-items-center justify-content-center flex-column">
