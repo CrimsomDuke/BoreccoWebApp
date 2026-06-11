@@ -14,6 +14,14 @@ export const fetchSeasonsThunk = createAsyncThunk(
 	}
 );
 
+export const changeSeasonThunk = createAsyncThunk(
+	'Season/ChangeSeason',
+	async (seasonName: string) => {
+		const response = await apiRequest(`/Ranking/StartNewSeason?newSeasonName=${seasonName}`, 'POST');
+		return response as SeasonDTO;
+	}
+);
+
 const seasonSlice = createSlice({
 	name: 'season',
 	initialState: seasonInitialState,
@@ -32,6 +40,21 @@ const seasonSlice = createSlice({
 		builder.addCase(fetchSeasonsThunk.rejected, (state, action) => {
 			state.loading = false;
 			state.error = action.error.message || 'Failed to fetch seasons';
+		});
+
+		// change season
+		builder.addCase(changeSeasonThunk.pending, (state) => {
+			state.loading = true;
+			state.error = null;
+		});
+
+		builder.addCase(changeSeasonThunk.fulfilled, (state, action) => {
+			state.loading = false;
+			state.data = state.data ? [...state.data, action.payload] : [action.payload];
+		});
+		builder.addCase(changeSeasonThunk.rejected, (state, action) => {
+			state.loading = false;
+			state.error = action.error.message || 'Failed to change season';
 		});
 	}
 });

@@ -2,6 +2,7 @@
 <script lang="ts">
     import { useDispatch, useSelector } from "svedux";
     import { loginThunk, setToken } from "$lib/features/auth/authSlice";
+	import { getMeThunk } from "$lib/features/userSlice";
     import type { AppDispatch, RootState } from "$lib/stores";
   import type { LoginDTO } from "$lib/dtos/auth_dtos";
   import { Button } from '@svar-ui/svelte-core';
@@ -23,6 +24,7 @@
         if (result.meta.requestStatus === 'fulfilled' && token.current){
             console.log("Login successful, token received:", token.current);
             dispatch(setToken(token.current));
+            await dispatch(getMeThunk());
             await goto('/');
         }
     }

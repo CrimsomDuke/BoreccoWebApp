@@ -21,7 +21,7 @@ const authSlice = createSlice({
     initialState: authInitialState,
     reducers: {
         logout(state) {
-            localStorage.removeItem("borecco_auth_token");
+            localStorage.removeItem(TOKEN_KEY);
             state.data = null;
         },
         setToken(state, action: PayloadAction<string>) {
@@ -34,6 +34,7 @@ const authSlice = createSlice({
         builder.addCase(loginThunk.pending, (state) => {
             state.loading = true;
             state.error = null;
+            state.data = null;
         });
         builder.addCase(loginThunk.fulfilled, (state, action) => {
             state.loading = false;
