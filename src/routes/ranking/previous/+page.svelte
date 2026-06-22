@@ -19,7 +19,7 @@
 
     onMount(async () => {
         requireAuth();
-        if (!seasons()?.data && !seasons()?.loading) {
+        if (!seasons()?.loading) {
             await dispatch(fetchSeasonsThunk());
         }
     });
