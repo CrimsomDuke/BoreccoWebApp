@@ -13,7 +13,7 @@
 
     const { currentPage, totalCount, pageSize, onPageChange }: Props = $props();
 
-    const totalPages = $derived(Math.floor(totalCount / pageSize));
+    const totalPages = $derived(Math.ceil(totalCount / pageSize));
     const totalDisplayablePages = $derived(Math.min(totalPages, 5));
 
     const range = $derived(() => {

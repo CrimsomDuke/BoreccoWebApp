@@ -7,6 +7,7 @@ import bookReducer from '../features/books/bookSlice';
 import rankingReducer from '../features/ranking/rankingSlice';
 import seasonReducer from '../features/ranking/seasonSlice';
 import reviewsReducer from '../features/books/reviewSlice';
+import clubReducer from '../features/clubs/clubsSlice';
 
 export const store = configureStore({
     reducer: {
@@ -15,7 +16,8 @@ export const store = configureStore({
         books: bookReducer,
         ranking: rankingReducer,
         season: seasonReducer,
-        reviews: reviewsReducer
+        reviews: reviewsReducer,
+        clubs: clubReducer
     },
 });
 
