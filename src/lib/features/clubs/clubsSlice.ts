@@ -1,12 +1,14 @@
 import { createSlice, createAsyncThunk, type PayloadAction } from '@reduxjs/toolkit';
 import { apiRequest, createInitialState } from '../../api/client';
-import type { CreateClubDTO } from '$lib/dtos/club_dtos';
+import type { ClubPageDTO, CreateClubDTO } from '$lib/dtos/club_dtos';
 import type { ClubDTO } from '$lib/dtos/club_dtos';
+import type { UserDTO } from '$lib/dtos/user_dtos';
 
 export interface ClubState {
     pagedResult : PagedBasedResultDTO<ClubDTO> | null;
     individualClub : ClubDTO | null;
     clubToCreate : CreateClubDTO | null;
+    clubPageData : ClubPageDTO | null;
 }
 
 const clubInitialState = createInitialState<ClubState>();
@@ -19,6 +21,12 @@ export const fetchClubByIdThunk = createAsyncThunk('Clubs/GetById', async (id: s
 export const fetchClubsBySearchThunk = createAsyncThunk('Clubs/SearchClubs', 
     async ({ search, pageNumber, pageSize }: { search: string; pageNumber: number; pageSize: number }) => {
         const response = await apiRequest(`/Club/search?search=${search}&pageNumber=${pageNumber}&pageSize=${pageSize}`, 'GET');
+        return response as PagedBasedResultDTO<ClubDTO>;
+});
+
+export const fetchTopClubsByScoreThunk = createAsyncThunk('Clubs/TopClubsByScore',
+    async (n: number) => {
+        const response = await apiRequest(`/Club/top/score?n=${n}`, 'GET');
         return response as PagedBasedResultDTO<ClubDTO>;
 });
 
@@ -37,9 +45,19 @@ export const leaveClubThunk = createAsyncThunk('Clubs/LeaveClub', async (clubId 
     return response as ClubDTO;
 });
 
-export const fetchTopClubsByScoreThunk = createAsyncThunk('Clubs/GetTopClubsByScore', async (n : number) => {
-    const response = await apiRequest(`/Club/top/score?limit=${n}`, 'GET');
-    return response as PagedBasedResultDTO<ClubDTO>;
+export const fetchClubByIdForPageThunk = createAsyncThunk('Clubs/GetByIdForPage', async (id: string) => {
+    
+
+    const clubResponse = await apiRequest(`/Club/${id}`, 'GET');
+    const topMembersResponse = await apiRequest(`/Club/${id}/members-ranking`, 'GET');
+    const amIMemberResponse = await apiRequest(`/Club/${id}/am-i-member`, 'GET');
+
+    const clubPageDTO: ClubPageDTO = {
+        club: clubResponse as ClubDTO,
+        topMembers: topMembersResponse as UserDTO[],
+        amIMember: amIMemberResponse as boolean
+    };
+    return clubPageDTO;
 });
 
 const clubSlice = createSlice({
@@ -59,7 +77,8 @@ const clubSlice = createSlice({
             state.data = {
                 pagedResult: null,
                 individualClub: action.payload,
-                clubToCreate: null
+                clubToCreate: null,
+                clubPageData: null
             }
         });
         builder.addCase(fetchClubByIdThunk.rejected, (state, action) => {
@@ -77,7 +96,8 @@ const clubSlice = createSlice({
             state.data = {
                 pagedResult: action.payload,
                 individualClub: null,
-                clubToCreate: null
+                clubToCreate: null,
+                clubPageData: null
             }
         });
         builder.addCase(fetchClubsBySearchThunk.rejected, (state, action) => {
@@ -95,7 +115,8 @@ const clubSlice = createSlice({
             state.data = {
                 pagedResult: null,
                 individualClub: action.payload,
-                clubToCreate: null
+                clubToCreate: null,
+                clubPageData: null
             }
         });
         builder.addCase(createClubThunk.rejected, (state, action) => {
@@ -113,7 +134,8 @@ const clubSlice = createSlice({
             state.data = {
                 pagedResult: null,
                 individualClub: action.payload,
-                clubToCreate: null
+                clubToCreate: null,
+                clubPageData: null
             }
         });
         builder.addCase(joinClubThunk.rejected, (state, action) => {
@@ -131,7 +153,8 @@ const clubSlice = createSlice({
             state.data = {
                 pagedResult: null,
                 individualClub: action.payload,
-                clubToCreate: null
+                clubToCreate: null,
+                clubPageData: null
             }
         });
         builder.addCase(leaveClubThunk.rejected, (state, action) => {
@@ -139,25 +162,26 @@ const clubSlice = createSlice({
             state.error = action.error.message || "Failed to leave club";
         });
 
-        // Fetch top clubs by score
-        builder.addCase(fetchTopClubsByScoreThunk.pending, (state) => {
+        builder.addCase(fetchClubByIdForPageThunk.pending, (state) => {
             state.loading = true;
-           	state.error = null;
-		});
+            state.error = null;
+        });
 
-        builder.addCase(fetchTopClubsByScoreThunk.fulfilled, (state, action) => {
+        builder.addCase(fetchClubByIdForPageThunk.fulfilled, (state, action) => {
             state.loading = false;
             state.data = {
-                pagedResult : action.payload,
+                pagedResult: null,
                 individualClub: null,
-                clubToCreate: null
+                clubToCreate: null,
+                clubPageData: action.payload
             }
         });
 
-        builder.addCase(fetchTopClubsByScoreThunk.rejected, (state, action) => {
+        builder.addCase(fetchClubByIdForPageThunk.rejected, (state, action) => {
             state.loading = false;
-            state.error = action.error.message || "Failed to fetch top clubs by score";
+            state.error = action.error.message || "Failed to fetch club page data";
         });
+
     }
 });
 

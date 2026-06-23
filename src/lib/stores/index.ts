@@ -17,7 +17,9 @@ export const store = configureStore({
         ranking: rankingReducer,
         season: seasonReducer,
         reviews: reviewsReducer,
-        clubs: clubReducer
+        // we can use the same reducer for both clubs and topClubs since they share the same state structure
+        clubs: clubReducer,
+        topClubs: clubReducer
     },
 });
 

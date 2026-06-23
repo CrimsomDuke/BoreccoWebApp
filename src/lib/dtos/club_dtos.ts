@@ -1,3 +1,4 @@
+import type { UserDTO } from "./user_dtos";
 
 
 export interface ClubDTO {
@@ -15,4 +16,10 @@ export interface CreateClubDTO {
     description: string;
     hexRepresentativeColor: string;
     creatorId : string;
+}
+
+export interface ClubPageDTO {
+    club : ClubDTO;
+    topMembers : UserDTO[];
+    amIMember : boolean;
 }

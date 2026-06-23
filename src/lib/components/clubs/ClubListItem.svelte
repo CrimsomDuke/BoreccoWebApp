@@ -9,14 +9,6 @@
     }
 
     const { club } : Props = $props();
-
-    // Convert hex color to rgba for gradient effect
-    function hexToRgba(hex: string, alpha: number = 0.15): string {
-        const r = parseInt(hex.slice(1, 3), 16);
-        const g = parseInt(hex.slice(3, 5), 16);
-        const b = parseInt(hex.slice(5, 7), 16);
-        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-    }
 </script>
 
 <div 
@@ -36,9 +28,9 @@
         
         <div class="club-bottom">
             <span class="club-score">Score: {club.totalScore}</span>
-            <button class="club-action" style="--club-color: {club.hexRepresentativeColor};">
+            <a class="club-action" style="--club-color: {club.hexRepresentativeColor};" href="/clubs/{club.id}">
                 Explore
-            </button>
+            </a>
         </div>
     </div>
 </div>
