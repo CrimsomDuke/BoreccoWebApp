@@ -185,5 +185,43 @@ const clubSlice = createSlice({
     }
 });
 
+const topClubsSlice = createSlice({
+    name: 'topClubs',
+    initialState: clubInitialState,
+    reducers: {
+        clearTopClubState: (state) => {
+            state.data = {
+                pagedResult: null,
+                individualClub: null,
+                clubToCreate: null,
+                clubPageData: null
+            };
+            state.loading = false;
+            state.error = null;
+        }
+    },
+    extraReducers: (builder) => {
+        builder.addCase(fetchTopClubsByScoreThunk.pending, (state) => {
+            state.loading = true;
+            state.error = null;
+        });
+        builder.addCase(fetchTopClubsByScoreThunk.fulfilled, (state, action) => {
+            state.loading = false;
+            state.data = {
+                pagedResult: action.payload,
+                individualClub: null,
+                clubToCreate: null,
+                clubPageData: null
+            };
+        });
+        builder.addCase(fetchTopClubsByScoreThunk.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.error.message || "Failed to fetch top clubs by score";
+        });
+    }
+});
+
 export const { clearClubState } = clubSlice.actions;
+export const { clearTopClubState } = topClubsSlice.actions;
 export default clubSlice.reducer;
+export const topClubsReducer = topClubsSlice.reducer;
