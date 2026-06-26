@@ -6,7 +6,7 @@
     import type { AppDispatch } from "$lib/stores";
     import { goto } from "$app/navigation";
     import { page } from "$app/state";
-    import { fetchClubByIdForPageThunk } from "$lib/features/clubs/clubsSlice";
+    import { fetchClubByIdForPageThunk, joinClubThunk } from "$lib/features/clubs/clubsSlice";
     import Ranking from "$lib/components/shared/Ranking.svelte";
 
     const dispatch = useDispatch<AppDispatch>();
@@ -36,6 +36,19 @@
     );
     const isLoading = $derived(clubs().loading);
     const error = $derived(clubs().error);
+
+
+    const handleJoinClub = async () => {
+        const id = page.params.id;
+        if (!id) {
+            goto("/clubs");
+            return;
+        }
+
+        await dispatch(joinClubThunk(id));
+
+        window.location.reload(); // Reload the page to reflect changes
+    }
 </script>
 
 <main class="container py-5">
@@ -71,6 +84,18 @@
             <div class="col-12 text-center">
                 <h1 class="fw-bold text-white">{club.name}</h1>
                 <h5 class="text-gray">{club.description}</h5>
+                <div>
+                    {#if amIMemberStatus}
+                        <span class="badge bg-success">You are a member</span>
+                    {:else}
+                        <button
+                            class="btn btn-outline-light mt-3"
+                            onclick={handleJoinClub}
+                        >
+                            Join Club
+                        </button>
+                    {/if}
+                </div>
             </div>
         </div>
 

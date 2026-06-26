@@ -37,6 +37,7 @@ export const createClubThunk = createAsyncThunk('Clubs/CreateClub', async (creat
 
 export const joinClubThunk = createAsyncThunk('Clubs/JoinClub', async (clubId : string) => {
     const response = await apiRequest(`/Club/${clubId}/join`, 'POST');
+    console.log('Join club response:', response);
     return response as ClubDTO;
 });
 

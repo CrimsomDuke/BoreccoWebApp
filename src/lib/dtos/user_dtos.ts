@@ -1,3 +1,5 @@
+import type { ClubDTO } from "./club_dtos";
+
 interface UserAchievementDTO {
     id: string;
     name: string;
@@ -11,6 +13,7 @@ interface UserDTO{
     isAdmin: boolean;
     score: number;
     achievements: UserAchievementDTO[];
+    club: ClubDTO | null;
 }
 
 export type { UserDTO, UserAchievementDTO };
