@@ -49,14 +49,15 @@ export const fetchClubByIdForPageThunk = createAsyncThunk('Clubs/GetByIdForPage'
     
 
     const clubResponse = await apiRequest(`/Club/${id}`, 'GET');
-    const topMembersResponse = await apiRequest(`/Club/${id}/members-ranking`, 'GET');
+    const topMembersResponse = await apiRequest(`/Club/${id}/members-ranking?limit=${10}`, 'GET');
     const amIMemberResponse = await apiRequest(`/Club/${id}/am-i-member`, 'GET');
 
     const clubPageDTO: ClubPageDTO = {
         club: clubResponse as ClubDTO,
-        topMembers: topMembersResponse as UserDTO[],
+        topMembers: topMembersResponse as PagedBasedResultDTO<UserDTO>,
         amIMember: amIMemberResponse as boolean
     };
+    console.log('Fetched club page data:', clubPageDTO);
     return clubPageDTO;
 });
 

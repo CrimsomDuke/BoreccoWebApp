@@ -10,6 +10,7 @@
 
     import { fetchClubsBySearchThunk, fetchTopClubsByScoreThunk } from "$lib/features/clubs/clubsSlice";
     import ClubListItem from "$lib/components/clubs/ClubListItem.svelte";
+    import Ranking from "$lib/components/shared/Ranking.svelte";
 
 
     const dispatch = useDispatch<AppDispatch>();
@@ -59,30 +60,17 @@
                 </div>
             {:else if topClubs().data?.pagedResult?.items?.length! > 0}
                 <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-secondary border-opacity-10 pb-2 mt-5">
-                    <h2 class="h5 fw-bold text-white mb-0">Top Clubs</h2>
                     <span class="badge bg-secondary px-2 py-1 rounded-2 fw-normal">Top {topClubs().data?.pagedResult?.items.length} clubs by score</span>
                 </div>
                 <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 justify-content-center mb-5">
-                        <div class="container w-100">
-                            <table class="table table-dark table-striped table-hover rounded-3 shadow-sm">
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Rank</th>
-                                        <th scope="col">Club Name</th>
-                                        <th scope="col">Score</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {#each topClubs().data?.pagedResult?.items as club, index}
-                                        <tr>
-                                            <th scope="row">{index + 1}</th>
-                                            <td>{club.name}</td>
-                                            <td>{club.totalScore}</td>
-                                        </tr>
-                                    {/each}
-                                </tbody>
-                            </table>
-                        </div>
+                    <Ranking
+                        title="The Clubs with the most points this season"
+                        subtitle="The most successful clubs of the current season"
+                        itemList={topClubs().data?.pagedResult?.items.map(club => ({ name: club.name, score: club.totalScore, position: 0 })) ?? []}
+                        sortingFunction={(a, b) => b.score - a.score} 
+                        showHeaders={true}
+                        emptyMessage="No clubs found."
+                    />
                 </div>
             {/if}
         </div>

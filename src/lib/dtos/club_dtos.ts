@@ -20,6 +20,6 @@ export interface CreateClubDTO {
 
 export interface ClubPageDTO {
     club : ClubDTO;
-    topMembers : UserDTO[];
+    topMembers : PagedBasedResultDTO<UserDTO>;
     amIMember : boolean;
 }
