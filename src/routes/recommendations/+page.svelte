@@ -1,6 +1,7 @@
 
 
 <script lang="ts">
+  import BookSearcher from "$lib/components/recommendations/BookSearcher.svelte";
     import CategorySearcher from "$lib/components/recommendations/CategorySearcher.svelte";
     import type { CategoryDTO } from "$lib/dtos/book_dtos";
 </script>
@@ -13,6 +14,11 @@
                 <p class="text-white">Find the best content tailored for you.</p>
             </div>
             <CategorySearcher onCategorySelected={(categoryId) => console.log(categoryId)} />
+
+            <BookSearcher 
+                placeholder="Search for books..." 
+                onBookSelected={(bookId) => console.log(bookId)} 
+            />
         </div>
     </div>
 </main>
