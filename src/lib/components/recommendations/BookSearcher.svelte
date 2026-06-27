@@ -7,9 +7,9 @@
     import { DEFAULT_PAGE_SIZE } from "$lib/constants/num_constants";
     import BookListItem from "$lib/components/books/BookListItem.svelte";
   import BookMiniItem from "../books/BookMiniItem.svelte";
-
+  import type { BookDTO } from "$lib/dtos/book_dtos";
     interface Props {
-        onBookSelected?: (bookId: string) => void;
+        onBookSelected?: (bookId: BookDTO) => void;
         placeholder?: string;
         delay?: number;
         maxResults?: number;
@@ -151,7 +151,7 @@
     const error = $derived(books().error || books().data?.pagedResult?.errorMessage);
 </script>
 
-<div class="book-searcher-container">
+<div class="book-searcher-container mt-3">
     <div class="book-searcher-input-wrapper">
         <input
             type="text"
