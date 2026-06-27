@@ -5,6 +5,7 @@
         { id: 'ranking', label: 'Ranking', href: '/ranking' },
         { id: 'clubs', label: 'Clubs', href: '/clubs' },
         { id: 'profile', label: 'Profile', href: '/user/me' },
+        { id: 'recommendations', label: 'Recommendations', href: '/recommendations' },
     ];
 </script>
 

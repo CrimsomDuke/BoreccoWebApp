@@ -64,7 +64,7 @@
                 </div>
                 <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 justify-content-center mb-5">
                     <Ranking
-                        title="The Clubs with the most points this season"
+                        title=""
                         subtitle="The most successful clubs of the current season"
                         itemList={topClubs().data?.pagedResult?.items.map(club => ({ name: club.name, score: club.totalScore, position: 0 })) ?? []}
                         sortingFunction={(a, b) => b.score - a.score} 
@@ -119,7 +119,7 @@
                 {:else}
                     <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-secondary border-opacity-10 pb-2">
                         <h2 class="h5 fw-bold text-white mb-0">Search Results</h2>
-                        <span class="badge bg-secondary px-2 py-1 rounded-2 fw-normal">Found {totalRecords} matching volumes</span>
+                        <span class="badge bg-secondary px-2 py-1 rounded-2 fw-normal">Found {totalRecords} club</span>
                     </div>
 
                     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 justify-content-center mb-5">

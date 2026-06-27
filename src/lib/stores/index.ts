@@ -8,6 +8,7 @@ import rankingReducer from '../features/ranking/rankingSlice';
 import seasonReducer from '../features/ranking/seasonSlice';
 import reviewsReducer from '../features/books/reviewSlice';
 import clubReducer, { topClubsReducer } from '../features/clubs/clubsSlice';
+import categoriesReducer from '../features/categories/categorySlice';
 
 export const store = configureStore({
     reducer: {
@@ -17,9 +18,9 @@ export const store = configureStore({
         ranking: rankingReducer,
         season: seasonReducer,
         reviews: reviewsReducer,
-        // we can use the same reducer for both clubs and topClubs since they share the same state structure
         clubs: clubReducer,
-        topClubs: topClubsReducer
+        topClubs: topClubsReducer,
+        categories: categoriesReducer
     },
 });
 
