@@ -22,4 +22,12 @@ interface CategoryDTO{
     name: string;
 }
 
+interface BookRecommendationDTO{
+    bookId : string;
+    title : string;
+    thumbnailUrl : string;
+    description : string;
+    recommendationScore : number;
+}
+
 export type { BookDTO, AuthorDTO, CategoryDTO };

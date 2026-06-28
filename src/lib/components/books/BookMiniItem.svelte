@@ -7,13 +7,14 @@
 
     interface Props {
         book: BookDTO;
+        onBookSelected?: (book: BookDTO) => void;
     }
 
-    const { book }: Props = $props();
+    const { book, onBookSelected }: Props = $props();
 </script>
 
 <div class="book-item card mb-1 shadow-sm m-1 bg-black text-white" style="max-width: 100px;" >
-    <a href="" class="text-decoration-none text-white">
+    <a href="" class="text-decoration-none text-white" onclick={() => onBookSelected && onBookSelected(book)}>
         <img class="card-img-top img-fluid rounded-top" style="width: 100%; height: 9rem; object-fit: cover;" 
             src={book.thumbnailUrl} alt={book.title + ' cover'} />
         <div class="card-body d-flex flex-row align-items-start">

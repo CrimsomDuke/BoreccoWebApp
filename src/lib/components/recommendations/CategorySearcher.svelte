@@ -10,9 +10,11 @@
 
     interface Props {
         onCategorySelected: (categoryId: string) => void;
+        categoriesSelected: CategoryDTO[];
     }
 
-    const { onCategorySelected }: Props = $props();
+
+    let { onCategorySelected, categoriesSelected = $bindable([])}: Props = $props();
 
     let searchTerm = $state('');
     let isOpen = $state(false);
@@ -22,9 +24,6 @@
     const dispatch = useDispatch<AppDispatch>();
 
     const categories = useSelect(state => state.categories);
-
-
-    let selectedCategories = $state<CategoryDTO[]>([]);
 
     // Timer for debouncing
     let searchTimer: NodeJS.Timeout | null = null;
@@ -182,16 +181,16 @@
     <div class="card bg-dark text-white mt-3">
         <div class="card-body">
             <h5 class="card-title">Selected Categories</h5>
-            {#if selectedCategories.length === 0}
+            {#if categoriesSelected.length === 0}
                 <p class="card-text text-muted">No categories selected.</p>
             {:else}
                 <ul class="list-group list-group-flush">
-                    {#each selectedCategories as category}
+                    {#each categoriesSelected as category}
                         <li class="list-group-item bg-dark text-white">
                             <span>{category.name}</span>
                             <button
                                 class="btn btn-sm btn-outline-danger float-end"
-                                onclick={() => selectedCategories = selectedCategories.filter(c => c.id !== category.id)}
+                                onclick={() => categoriesSelected = categoriesSelected.filter(c => c.id !== category.id)}
                             >
                                 <i class="bi bi-x-lg">x</i>
                             </button>

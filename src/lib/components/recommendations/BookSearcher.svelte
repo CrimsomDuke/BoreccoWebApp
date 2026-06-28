@@ -13,13 +13,15 @@
         placeholder?: string;
         delay?: number;
         maxResults?: number;
+        selectedBook?: BookDTO | null;
     }
 
     const {
         onBookSelected = () => {},
         placeholder = "Search by title, author, or genre...",
         delay = 500,
-        maxResults = 5
+        maxResults = 5,
+        selectedBook = $bindable(null)
     }: Props = $props();
 
     const dispatch = useDispatch<AppDispatch>();
@@ -71,14 +73,14 @@
         handleSearch();
     }
 
-    function selectBook(bookId: string) {
+    function selectBook(book : BookDTO) {
         isOpen = false;
         highlightedIndex = -1;
-        onBookSelected(bookId);
+        onBookSelected(book);
         
         // Find the book title to display
         const items = books().data?.pagedResult?.items ?? [];
-        const selected = items.find(b => b.id === bookId);
+        const selected = items.find(b => b.id === book.id);
         if (selected) {
             searchTerm = selected.title;
         }
@@ -115,7 +117,7 @@
             case 'Enter':
                 event.preventDefault();
                 if (highlightedIndex >= 0 && highlightedIndex < items.length) {
-                    selectBook(items[highlightedIndex].id);
+                    selectBook(items[highlightedIndex]);
                 }
                 break;
             case 'Escape':
@@ -185,7 +187,7 @@
             {:else}
                 <div class="card bg-dark text-white d-flex flex-wrap flex-row">
                     {#each bookItems as book}
-                        <BookMiniItem book={book} />
+                        <BookMiniItem book={book} onBookSelected={onBookSelected} />
                     {/each}
                 </div>
             {/if}
