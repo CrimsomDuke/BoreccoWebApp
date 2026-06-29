@@ -30,4 +30,4 @@ interface BookRecommendationDTO{
     recommendationScore : number;
 }
 
-export type { BookDTO, AuthorDTO, CategoryDTO };
+export type { BookDTO, AuthorDTO, CategoryDTO, BookRecommendationDTO };

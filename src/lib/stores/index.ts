@@ -9,6 +9,7 @@ import seasonReducer from '../features/ranking/seasonSlice';
 import reviewsReducer from '../features/books/reviewSlice';
 import clubReducer, { topClubsReducer } from '../features/clubs/clubsSlice';
 import categoriesReducer from '../features/categories/categorySlice';
+import recommendationsReducer from '../features/recommendations/recommendationsSlice';
 
 export const store = configureStore({
     reducer: {
@@ -20,7 +21,8 @@ export const store = configureStore({
         reviews: reviewsReducer,
         clubs: clubReducer,
         topClubs: topClubsReducer,
-        categories: categoriesReducer
+        categories: categoriesReducer,
+        recommendations: recommendationsReducer,
     },
 });
 
