@@ -17,6 +17,18 @@
 
     const selectedCategories = $state<CategoryDTO[]>([]);
     let selectedBook = $state<BookDTO | null>(null);
+
+    const handleGetRecommmendationsClicked = () => {
+        if (!selectedBook) {
+            alert("Please select a book first.");
+            return;
+        }
+
+        const bookId = selectedBook.id;
+        const typeParam = recommendationType;
+
+        goto(`/recommendations/results`);
+    }
 </script>
 
 <main class="container py-5">
@@ -74,6 +86,7 @@
             {#if selectedBook}
                 <div class="mt-4 text-center">
                     <button
+                        onclick={handleGetRecommmendationsClicked}
                         class="btn btn-primary"
                     >
                         Get Recommendations

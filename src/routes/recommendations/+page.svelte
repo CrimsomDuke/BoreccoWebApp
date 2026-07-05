@@ -1,7 +1,7 @@
 
 
 <script lang="ts">
-  import BookSearcher from "$lib/components/recommendations/BookSearcher.svelte";
+    import BookSearcher from "$lib/components/recommendations/BookSearcher.svelte";
     import CategorySearcher from "$lib/components/recommendations/CategorySearcher.svelte";
     import type { CategoryDTO } from "$lib/dtos/book_dtos";
     import { recommendationTypes } from "$lib/dtos/recommendationTypes_dtos";
