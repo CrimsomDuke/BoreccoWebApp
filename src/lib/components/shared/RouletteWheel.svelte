@@ -104,11 +104,6 @@
 </script>
 
 <div class="selector-container">
-    <div class="selector-header">
-        <h2>Random Selector</h2>
-        <p class="subtitle">Press spin to randomly select an option</p>
-    </div>
-
     <div class="selector-grid" style="--item-height: {itemHeight}px;">
         {#each items as item, index}
             <div 

@@ -7,6 +7,11 @@ export interface RecommendationTypeDTO {
     cost: number;
 }
 
+export interface RecommendationPreferencesDTO {
+    bookId: string;
+    authorIds: string[];
+}
+
 export const recommendationTypes: RecommendationTypeDTO[] = [
     {
         name: "Basic",

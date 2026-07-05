@@ -2,11 +2,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { apiRequest, createInitialState } from '../../api/client';
 import type { BookRecommendationDTO } from '$lib/dtos/book_dtos';
-
-export interface BookRecommendationPreferences {
-    categoriesIds: string[];
-    authorsGuids: string[];
-}
+import type { RecommendationPreferencesDTO } from '$lib/dtos/recommendationTypes_dtos';
 
 const recommendationsInitialState = createInitialState<BookRecommendationDTO[]>();
 
@@ -22,7 +18,7 @@ export const fetchBookRecommendationThunk = createAsyncThunk(
 // ⭐ Get advanced book recommendation with preferences
 export const fetchAdvancedBookRecommendationThunk = createAsyncThunk(
     'recommendations/GetAdvancedBookRecommendation',
-    async ({ bookId, preferences }: { bookId: string; preferences: BookRecommendationPreferences }) => {
+    async ({ bookId, preferences }: { bookId: string; preferences: RecommendationPreferencesDTO }) => {
         const response = await apiRequest(
             `/Recommendation/GetAdvancedBookRecommendation/${bookId}`, 
             'POST', 
@@ -35,7 +31,7 @@ export const fetchAdvancedBookRecommendationThunk = createAsyncThunk(
 // ⭐ Get complete book recommendation
 export const fetchCompleteBookRecommendationThunk = createAsyncThunk(
     'recommendations/GetCompleteBookRecommendation',
-    async ({ bookId, preferences }: { bookId: string; preferences: BookRecommendationPreferences }) => {
+    async ({ bookId, preferences }: { bookId: string; preferences: RecommendationPreferencesDTO }) => {
         const response = await apiRequest(
             `/Recommendation/GetCompleteBookRecommendation/${bookId}`, 
             'POST', 

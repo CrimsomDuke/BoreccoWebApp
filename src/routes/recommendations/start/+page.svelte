@@ -6,6 +6,8 @@
     import { goto } from "$app/navigation";
     import BookListItem from "$lib/components/books/BookListItem.svelte";
 
+    import { recommendationPreferencesStore } from "$lib/stores/recommendationPreferencesStore";
+
     let recommendationType = $state("");
     const isBasic = $derived(() => recommendationType === "Basic");
 
@@ -27,7 +29,14 @@
         const bookId = selectedBook.id;
         const typeParam = recommendationType;
 
-        goto(`/recommendations/results`);
+        const preferences = {
+            bookId: bookId,
+            authorIds: []
+        };
+
+        recommendationPreferencesStore.set(preferences);
+
+        goto(`/recommendations/results?type=${typeParam}`);
     }
 </script>
 

@@ -33,6 +33,7 @@ export async function apiRequest(endpoint: string, method: string, body?: any) {
 
     if (!response.ok) {
         const errorBody = await response.json().catch(() => ({}));
+        console.log("API Error Response:", errorBody);
         throw new Error(errorBody.message || errorBody.error || `API Network Error: Status ${response.status}`);
     }
 
