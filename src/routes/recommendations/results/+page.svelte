@@ -9,6 +9,8 @@
     const AVAILABLE_STATES = ["LOADING", "RECOMMENDATIONS_FETCHED", "WHEEL_SPINNING", "WHEEL_RESULT", "ERROR"]; 
     const pageState = $state("LOADING"); // Initial state
 
+    let selectedIndex = $state(-1); // Index of the selected recommendation
+
 </script>
 
 
@@ -21,15 +23,17 @@
 
     <div class="d-flex justify-content-center align-items-center" style="height: 100vh;">
         <div class="container">
-            <RouletteWheel items={["asd", "qwe", "zxc"]} />
+            <RouletteWheel items={["asdasdasdasdasdasdads", "qwe", "zxc", "sadasd", "asdasd"]} onComplete={(index, item) => { selectedIndex = index; }} />
         </div>
     </div>
+        <p>{selectedIndex}</p>
 {:else if pageState === "RECOMMENDATIONS_FETCHED"}
     <div class="d-flex justify-content-center align-items-center" style="height: 100vh;">
         <div class="container">
-            <RouletteWheel items={["asd", "qwe", "zxc"]} />
+            <RouletteWheel items={["asd", "qwe", "zxc"]} onComplete={(index, item) => { selectedIndex = index; }} />
         </div>
     </div>
+
 {:else if pageState === "WHEEL_SPINNING"}
     <p>asd</p>
 {:else if pageState === "WHEEL_RESULT"}
