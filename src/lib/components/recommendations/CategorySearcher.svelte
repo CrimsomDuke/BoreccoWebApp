@@ -9,17 +9,18 @@
 
 
     interface Props {
-        onCategorySelected: (categoryId: string) => void;
-        categoriesSelected: CategoryDTO[];
+        onCategorySelected: (category: CategoryDTO) => void;
     }
 
 
-    let { onCategorySelected, categoriesSelected = $bindable([])}: Props = $props();
+    let { onCategorySelected }: Props = $props();
 
     let searchTerm = $state('');
     let isOpen = $state(false);
     let selectedId = $state<string | null>(null);
     let highlightedIndex = $state(-1);
+
+    let categoriesSelected = $state<CategoryDTO[]>([]);
     
     const dispatch = useDispatch<AppDispatch>();
 
@@ -42,7 +43,7 @@
 
         isOpen = true;
 
-        // ⭐ Start new timer
+        // Start new timer
         searchTimer = setTimeout(() => {
             dispatch(fetchCategoriesBySearchThunk({ search: searchTerm, pageNumber: 1, pageSize: 10 }));
         }, 500);
@@ -66,11 +67,14 @@
         selectedId = categoryId;
         isOpen = false;
         highlightedIndex = -1;
-        onCategorySelected(categoryId);
-        
-        // Find the category name to display
+        // Find the category object to pass to the parent
         const items = categories()?.data?.categories?.items ?? [];
         const selected = items.find(c => c.id === categoryId);
+        if (selected) {
+            onCategorySelected(selected);
+        }
+
+        // Find the category name to display
         if (selected) {
             searchTerm = selected.name;
         }
@@ -167,8 +171,15 @@
                 <div class="dropdown-item text-muted">No results found</div>
             {:else}
                 {#each items as category, index}
+                    <!-- svelte-ignore a11y_click_events_have_key_events -->
+                    <!-- svelte-ignore a11y_no_static_element_interactions -->
                     <div
-                        onclick={() => selectedCategories.push(category)}
+                        onclick={() => {
+                            categoriesSelected.push(category);
+                            isOpen = false;
+                            highlightedIndex = -1;
+                            onCategorySelected(category);
+                        }}
                         class="dropdown-item"
                     >
                         {category.name}
@@ -232,7 +243,7 @@
     }
 
     .dropdown {
-        position: absolute;
+        position: relative;
         top: calc(100% + 4px);
         left: 0;
         right: 0;

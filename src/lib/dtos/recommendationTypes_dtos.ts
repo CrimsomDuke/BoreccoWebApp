@@ -9,7 +9,7 @@ export interface RecommendationTypeDTO {
 
 export interface RecommendationPreferencesDTO {
     bookId: string;
-    authorIds: string[];
+    categoriesIds: string[];
 }
 
 export const recommendationTypes: RecommendationTypeDTO[] = [

@@ -7,6 +7,7 @@
     import BookListItem from "$lib/components/books/BookListItem.svelte";
 
     import { recommendationPreferencesStore } from "$lib/stores/recommendationPreferencesStore";
+    import type { RecommendationPreferencesDTO } from "$lib/dtos/recommendationTypes_dtos";
 
     let recommendationType = $state("");
     const isBasic = $derived(() => recommendationType === "Basic");
@@ -29,12 +30,16 @@
         const bookId = selectedBook.id;
         const typeParam = recommendationType;
 
-        const preferences = {
+        const selectedCategoriesIds = selectedCategories.map(category => category.id);
+
+        const preferences : RecommendationPreferencesDTO = {
             bookId: bookId,
-            authorIds: []
+            categoriesIds: selectedCategoriesIds,
         };
 
         recommendationPreferencesStore.set(preferences);
+
+        console.log("Selected Book ID:", preferences);
 
         goto(`/recommendations/results?type=${typeParam}`);
     }
@@ -51,12 +56,6 @@
                     Find the best content tailored for you.
                 </p>
             </div>
-            {#if !isBasic}
-                <CategorySearcher
-                    onCategorySelected={(categoryId) => console.log(categoryId)}
-                    categoriesSelected={selectedCategories}
-                />
-            {/if}
 
             <BookSearcher
                 placeholder="Search for books..."
@@ -101,6 +100,18 @@
                         Get Recommendations
                     </button>
                 </div>
+            {/if}
+
+            {#if !isBasic()}
+            <div class="mt-3">
+                            <p>Add some categories to filter your preferences</p>
+                <CategorySearcher onCategorySelected={(category: CategoryDTO) => {
+                    if (!selectedCategories.find(c => c.id === category.id)) {
+                        selectedCategories.push(category);
+                    }
+                    console.log("Selected Categories:", selectedCategories);
+                }} />
+            </div>
             {/if}
         </div>
     </div>
