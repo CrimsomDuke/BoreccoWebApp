@@ -60,9 +60,13 @@
         </div>
     {/if}
 
+
     <div class="card border-0 bg-dark text-white p-4 p-md-5 rounded-4 shadow mb-5 text-center text-md-start">
         <div class="row align-items-center g-4">
-            <div class="col-md-8">
+            <div class="col-md-3 d-flex justify-content-center" style="max-height: 400px; overflow: hidden;">
+                <img src="icon.svg" alt="Borecco"  class="image"/>
+            </div>
+            <div class="col-md-6">
                 <h1 class="display-4 fw-black mb-3">Welcome, <span class="text-warning">{user().data?.username || 'Avid Reader'}</span>!</h1>
                 <p class="lead text-secondary mb-4 col-lg-10" style="line-height: 1.6;">
                     In BoreccoApp, you can search, review, and unlock advanced book recommendations. 
@@ -81,7 +85,7 @@
                 {/if}
             </div>
 
-            <div class="col-md-4 text-center">
+            <div class="col-md-3 text-center">
                 <div class="bg-black bg-opacity-25 border border-secondary border-opacity-10 rounded-4 p-4 d-inline-block w-100 shadow-inner">
                     <p class="text-uppercase text-white small fw-black tracking-widest mb-1">Current Season Score</p>
                     <div class="display-3 fw-bold text-warning my-2">{user().data?.score ?? 0}</div>
