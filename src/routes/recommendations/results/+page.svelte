@@ -4,6 +4,7 @@
     import { useDispatch } from "svedux";
     import { useSelect } from '$lib/stores/hooks.svelte';
     import type { AppDispatch } from "$lib/stores";
+    import { toast } from 'svelte-french-toast';
     import { 
             fetchBookRecommendationThunk, fetchAdvancedBookRecommendationThunk, 
             fetchCompleteBookRecommendationThunk,
@@ -23,6 +24,25 @@
     let selectedIndex = $state(-1); // Index of the selected recommendation
 
     let errorMessage = $state(""); // To store any error messages
+
+        const getTimeLapseInMins = () =>{
+        if(recommendationType === "Basic") {
+            return 1;
+        } else if(recommendationType === "Advanced") {
+            return 5;
+        } else if (recommendationType === "Complete"){
+            return 30;
+        }
+    }
+    const getCostByRecommendationType = () => {
+        if(recommendationType === "Basic") {
+            return 50;
+        } else if(recommendationType === "Advanced") {
+            return 75;
+        } else if (recommendationType === "Complete"){
+            return 100;
+        }
+    }
 
     onMount(async () => {
         try{
@@ -58,6 +78,10 @@
 
             if(recommendations().data && recommendations().data!.length > 0){
                 pageState = "RECOMMENDATIONS_FETCHED";
+                toast.success("You just spent " + getCostByRecommendationType() + " coins. \n You have to wait " + getTimeLapseInMins() + " minutes until you can ask for a new " + recommendationType + " recommendation.",{
+                    duration: 5000,
+                    position: 'top-right',
+                });
             }
 
         }catch(error){

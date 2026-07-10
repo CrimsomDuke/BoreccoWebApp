@@ -10,6 +10,7 @@
     import { useSelect } from "$lib/stores/hooks.svelte";
     import BookListItem from "$lib/components/books/BookListItem.svelte";
     import { goto } from "$app/navigation";
+    import { toast } from "svelte-french-toast";
 
 
     const DEFAULT_N_BOOKS = 5;
@@ -34,6 +35,11 @@
             console.log("Fetching random books...");    
             await dispatch(fetchRandomBooksThunk(DEFAULT_N_BOOKS));
         }
+
+        toast("Welcome to BoreccoApp! Explore your personalized book recommendations.", {
+            duration: 1000,
+            position: "bottom-center"
+        });
     })
 
     $effect(() => {

@@ -6,6 +6,7 @@
         import { createEventDispatcher } from 'svelte';
         import { goto } from '$app/navigation';
         import { useSelect } from '$lib/stores/hooks.svelte';
+        import { toast } from 'svelte-french-toast';
 
         const MAX_PAGE_SIZE = 40; // from num_constants, but avoid circular import
 
@@ -23,6 +24,7 @@
         import { useDispatch } from 'svedux';
         import { createReviewThunk, deleteReviewThunk, fetchReviewsByBookThunk } from '$lib/features/books/reviewSlice';
         import type { AppDispatch } from '$lib/stores';
+  import { POINTS_PER_REVIEW } from '$lib/constants/num_constants';
 
         const storeDispatch = useDispatch<AppDispatch>();
 
@@ -48,8 +50,11 @@
                     bookId: bookId,
                 } as ReviewCreateDTO;
                 await storeDispatch(createReviewThunk(payload));
-
+                
                 if(reviewState().data?.currentReview && !reviewState().error){
+                    toast.success(`You've earned ${POINTS_PER_REVIEW} points for your review!`, {
+                        duration: 3000
+                    });
                     window.location.reload() 
                 }
 
@@ -183,7 +188,6 @@
         </div>
     {:else}
         <div class="text-center py-5 my-2 bg-dark bg-opacity-20 rounded-4 border border-dashed border-secondary border-opacity-20">
-            <span class="fs-1 d-block mb-2">✍️</span>
             <h4 class="h6 text-white fw-bold mb-1">No reviews yet</h4>
             <p class="text-white small mb-0 px-3">Be the first to review this book and upgrade your season rank score!</p>
         </div>

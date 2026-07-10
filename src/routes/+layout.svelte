@@ -5,6 +5,7 @@
 	import { WillowDark, Button } from '@svar-ui/svelte-core';
 	import { Provider } from 'svedux';
 	import { store } from '../lib/stores';
+	import { Toaster } from 'svelte-french-toast';
 
     // global styles
 	import 'bootstrap/dist/css/bootstrap.min.css';
@@ -29,6 +30,8 @@
 		</div>
 	</WillowDark>
 </Provider>
+
+<Toaster />
 
 <style>
   /* keep any small layout overrides here if needed */

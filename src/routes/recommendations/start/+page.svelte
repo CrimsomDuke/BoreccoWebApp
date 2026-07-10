@@ -5,6 +5,7 @@
     import { onMount } from "svelte";
     import { goto } from "$app/navigation";
     import BookListItem from "$lib/components/books/BookListItem.svelte";
+    import { toast } from 'svelte-french-toast';
 
     import { recommendationPreferencesStore } from "$lib/stores/recommendationPreferencesStore";
     import type { RecommendationPreferencesDTO } from "$lib/dtos/recommendationTypes_dtos";
@@ -40,7 +41,6 @@
         recommendationPreferencesStore.set(preferences);
 
         console.log("Selected Book ID:", preferences);
-
         goto(`/recommendations/results?type=${typeParam}`);
     }
 </script>
@@ -103,15 +103,15 @@
             {/if}
 
             {#if !isBasic()}
-            <div class="mt-3">
-                            <p>Add some categories to filter your preferences</p>
-                <CategorySearcher onCategorySelected={(category: CategoryDTO) => {
-                    if (!selectedCategories.find(c => c.id === category.id)) {
-                        selectedCategories.push(category);
-                    }
-                    console.log("Selected Categories:", selectedCategories);
-                }} />
-            </div>
+                <div class="mt-3">
+                                <p>Add some categories to filter your preferences</p>
+                    <CategorySearcher onCategorySelected={(category: CategoryDTO) => {
+                        if (!selectedCategories.find(c => c.id === category.id)) {
+                            selectedCategories.push(category);
+                        }
+                        console.log("Selected Categories:", selectedCategories);
+                    }} />
+                </div>
             {/if}
         </div>
     </div>

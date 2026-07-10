@@ -8,6 +8,8 @@
     import { page } from "$app/state";
     import { fetchClubByIdForPageThunk, joinClubThunk } from "$lib/features/clubs/clubsSlice";
     import Ranking from "$lib/components/shared/Ranking.svelte";
+    import { toast } from "svelte-french-toast";
+  import { POINTER_PER_JOINING_CLUB } from "$lib/constants/num_constants";
 
     const dispatch = useDispatch<AppDispatch>();
     const clubs = useSelect((state) => state.clubs);
@@ -46,8 +48,12 @@
         }
 
         await dispatch(joinClubThunk(id));
-
-        window.location.reload(); // Reload the page to reflect changes
+        if(clubs().error) {
+            toast.error(`Failed to join the club: ${clubs().error}`);
+        } else {
+            toast.success(`Successfully joined the club! You gained ${POINTER_PER_JOINING_CLUB} points.`);
+        }
+        await dispatch(fetchClubByIdForPageThunk(id));
     }
 </script>
 

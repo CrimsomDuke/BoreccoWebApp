@@ -51,7 +51,6 @@
     {:else if error}
         <!-- 2. Clean Error Fallback Bracket -->
         <div class="alert alert-danger border-0 shadow-sm rounded-3 d-flex align-items-center p-4" role="alert">
-            <span class="fs-4 me-3">⚠️</span>
             <div>
                 <h4 class="alert-heading fw-bold mb-1">Failed to retrieve records</h4>
                 <p class="mb-0 text-opacity-75">{error}</p>

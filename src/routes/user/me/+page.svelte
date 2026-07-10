@@ -7,6 +7,8 @@
 	import { useSelect } from "$lib/stores/hooks.svelte";
 	import { getMeThunk, logout, clearUserState } from "$lib/features/userSlice";
 	import { leaveClubThunk } from "$lib/features/clubs/clubsSlice";
+  import { POINTER_PER_LEAVING_CLUB } from "$lib/constants/num_constants";
+  import { toast } from "svelte-french-toast";
 
 	// Select user state from store
 	const userState = useSelect((state) => state.user);
@@ -26,8 +28,9 @@
 
 		if (userState().data?.club) {
 			await store.dispatch(leaveClubThunk(userState()?.data?.club?.id || ''));
-
-			window.location.reload(); // Reload the page to reflect changes
+			
+			toast.error(`You have left the club. Your score has been decreased by ${POINTER_PER_LEAVING_CLUB} points.`); // Notify user about score decrease
+			await store.dispatch(getMeThunk()); // Refresh user data after leaving the club
 		}
 	};
 </script>
