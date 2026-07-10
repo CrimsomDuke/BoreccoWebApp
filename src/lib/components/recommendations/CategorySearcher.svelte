@@ -45,11 +45,11 @@
 
         // Start new timer
         searchTimer = setTimeout(() => {
-            dispatch(fetchCategoriesBySearchThunk({ search: searchTerm, pageNumber: 1, pageSize: 10 }));
+            dispatch(fetchCategoriesBySearchThunk({ search: searchTerm, pageNumber: 0, pageSize: 10 }));
         }, 500);
     };
 
-    // ⭐ Handle input change
+    // Handle input change
     function handleInput(event: Event) {
         const target = event.target as HTMLInputElement;
         searchTerm = target.value;
